@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.YashkumarNavadiya/tcpdump-mcp",
+  "title": "tcpdump MCP",
+  "description": "Token-efficient MCP server for tcpdump interface listing, bounded capture, and .pcap analysis.",
+  "repository": {
+    "url": "https://github.com/YashkumarNavadiya/tcpdump-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "tcpdump-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
