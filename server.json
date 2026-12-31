@@ -15,7 +15,15 @@
       "version": "0.1.0",
       "transport": {
         "type": "stdio"
-      }
+      },
+      "environmentVariables": [
+        {
+          "name": "TCPDUMP_MCP_ALLOWED_ROOTS",
+          "description": "Configuration value for TCPDUMP_MCP_ALLOWED_ROOTS",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
     }
   ]
 }

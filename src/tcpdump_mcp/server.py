@@ -12,24 +12,39 @@ from typing import Any
 logger = logging.getLogger("tcpdump_mcp")
 
 
-def _tool(name: str, description: str, properties: dict[str, Any], required: list[str] | None = None) -> dict[str, Any]:
-    schema: dict[str, Any] = {"type": "object", "properties": properties}
-    if required:
-        schema["required"] = required
-    return {"name": name, "description": description, "inputSchema": schema}
-
-
 TOOLS: list[dict[str, Any]] = [
-    _tool("tcpdump_status", "Check tcpdump availability and version", {}),
-    _tool(
-        "tcpdump_capture",
-        "Packet ops: list_interfaces, capture (bounded count & timeout), read_pcap",
-        {
-            "action": {"type": "string", "enum": ["list_interfaces", "capture", "read_pcap"]},
-            "params": {"type": "object", "default": {}},
-        },
-        ["action"],
-    ),
+    {
+        "name": "tcpdump_status",
+        "description": "Check tcpdump availability and version",
+        "inputSchema": {
+            "type": "object",
+            "properties": {}
+        }
+    },
+    {
+        "name": "tcpdump_capture",
+        "description": "Packet ops: list_interfaces, capture (bounded count & timeout), read_pcap",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "enum": [
+                        "list_interfaces",
+                        "capture",
+                        "read_pcap"
+                    ]
+                },
+                "params": {
+                    "type": "object",
+                    "default": {}
+                }
+            },
+            "required": [
+                "action"
+            ]
+        }
+    }
 ]
 
 
