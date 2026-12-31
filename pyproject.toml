@@ -16,5 +16,10 @@ dependencies = []
 [project.scripts]
 tcpdump-mcp = "tcpdump_mcp.server:main"
 
+[project.urls]
+Homepage = "https://mcprush.com/yashkumarnavadiya/tcpdump-mcp"
+Repository = "https://github.com/YashkumarNavadiya/tcpdump-mcp"
+Issues = "https://github.com/YashkumarNavadiya/tcpdump-mcp/issues"
+
 [tool.setuptools.packages.find]
 where = ["src"]
